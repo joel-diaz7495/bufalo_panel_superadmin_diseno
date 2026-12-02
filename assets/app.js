@@ -346,12 +346,14 @@
 
     let cuerpo = "";
     if (tab === "hoy") {
+      const sinDatos = !s.respaldoHoy;
       cuerpo = '<div class="grid stats">' +
-        stat("Ventas netas", Bs(s.ventas), "32 pedidos pagados") +
-        stat("Gastos", Bs(s.gastos), "Gastos diarios") +
-        stat("Saldo", Bs(s.ventas - s.gastos), "Ventas − gastos diarios") +
-        stat("Cobrado", Bs(s.ventas), "Efectivo · tarjeta · QR") +
-        "</div><div class=\"tarjeta\"><h3>Últimos 30 días</h3>" + chartSVG() + "</div>";
+        stat("Ventas netas", sinDatos ? "—" : Bs(s.ventas), sinDatos ? "Sin respaldo de hoy" : s.pedidos + " pedidos pagados") +
+        stat("Gastos", sinDatos ? "—" : Bs(s.gastos), "Gastos diarios") +
+        stat("Saldo", sinDatos ? "—" : Bs(s.ventas - s.gastos), "Ventas − gastos diarios") +
+        stat("Cobrado", sinDatos ? "—" : Bs(s.ventas), "Efectivo · tarjeta · QR") +
+        "</div>" + (sinDatos ? '<div class="aviso" style="margin-bottom:14px">Aún sin datos hoy: la sucursal no ha respaldado ni respondido a una orden de actualización.</div>' : "") +
+        '<div class="tarjeta"><h3>Últimos 30 días</h3>' + chartSVG() + "</div>";
     } else if (tab === "ventas") {
       const filas = VENTAS.map((v) => '<tr class="fila-link" onclick="alert(\'Abre el detalle del pedido ' + v.n + '.\')">' +
         '<td class="mono">' + v.n + "</td><td>" + v.hora + "</td><td>" + v.tipo + "</td>" +
